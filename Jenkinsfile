@@ -1,33 +1,29 @@
 
 pipeline {
-    agent {
-        label 'python-worker'
-    }
+    agent any
 
     stages {
-        stage('Git Checkout') {
-            steps {
-                echo 'Code downloaded from GitHub'
-            }
-        }
-
         stage('Hello World') {
             steps {
                 echo 'Hello World from Jenkins!'
             }
         }
 
-        stage('Worker Information') {
+        stage('Check Linux User') {
             steps {
-                sh 'hostname'
                 sh 'whoami'
-                sh 'git --version'
             }
         }
 
-        stage('Build Success') {
+        stage('Check Hostname') {
             steps {
-                echo 'GitHub to Jenkins pipeline completed!'
+                sh 'hostname'
+            }
+        }
+
+        stage('Check Date') {
+            steps {
+                sh 'date'
             }
         }
     }

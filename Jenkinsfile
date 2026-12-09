@@ -5,25 +5,22 @@ pipeline {
     stages {
         stage('Hello World') {
             steps {
-                echo 'Hello World from Jenkins!'
+                echo 'Hello World!'
+                echo 'Jenkins Pipeline is working successfully!'
             }
         }
 
-        stage('Check Linux User') {
+        stage('Check Linux') {
             steps {
                 sh 'whoami'
-            }
-        }
-
-        stage('Check Hostname') {
-            steps {
                 sh 'hostname'
+                sh 'pwd'
             }
         }
 
-        stage('Check Date') {
+        stage('Git Check') {
             steps {
-                sh 'date'
+                sh 'git --version'
             }
         }
     }
